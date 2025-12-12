@@ -1,0 +1,21 @@
+version: "3.7"
+services:
+  eventinfocomreunion:
+    build: .
+    container_name: "eventinfocomreunion"
+    image: eventinfocomreunion:latest
+    restart: unless-stopped
+    tty: true
+    hostname: eventinfocomreunion
+    environment:
+      TZ: "Indian/Reunion"
+    ports:
+      - 8001:80
+    privileged: true
+    networks:
+      - default
+#    volumes:
+#            - type: bind
+#              source: /home/sebastien/eventinfocomreunion/easydose/ServeurWEB
+#              target: /home/easydose
+
